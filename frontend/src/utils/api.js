@@ -22,9 +22,11 @@ export async function loadData() {
   const cats = await catRes.json()
   const recs = await recRes.json()
   const local = import.meta.env.DEV ? await (await fetch('/local-text-recipes.json')).json() : []
+  const published = recs.recipes || []
+  const publishedIds = new Set(published.map(recipe => recipe.id))
   _cache = {
     categories: cats.categories || [],
-    recipes: [...local, ...(recs.recipes || [])],
+    recipes: [...published, ...local.filter(recipe => !publishedIds.has(recipe.id))],
   }
   const labels = new Map(_cache.categories.flatMap(cat =>
     cat.children.map(sub => [sub.id, { categoryName: cat.name, subcategoryName: sub.name }])
