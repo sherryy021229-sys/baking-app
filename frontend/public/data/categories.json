@@ -1,0 +1,172 @@
+{
+  "categories": [
+    {
+      "id": "cake",
+      "name": "蛋糕",
+      "children": [
+        {
+          "id": "chiffon",
+          "name": "戚风"
+        },
+        {
+          "id": "mousse",
+          "name": "慕斯"
+        },
+        {
+          "id": "cheesecake",
+          "name": "芝士蛋糕"
+        },
+        {
+          "id": "sponge",
+          "name": "海绵蛋糕"
+        },
+        {
+          "id": "roll",
+          "name": "蛋糕卷"
+        },
+        {
+          "id": "pound",
+          "name": "磅蛋糕"
+        }
+      ]
+    },
+    {
+      "id": "bread",
+      "name": "面包",
+      "children": [
+        {
+          "id": "toast",
+          "name": "吐司"
+        },
+        {
+          "id": "soft-bread",
+          "name": "欧包"
+        },
+        {
+          "id": "bagel",
+          "name": "贝果"
+        },
+        {
+          "id": "bun",
+          "name": "餐包"
+        },
+        {
+          "id": "baguette",
+          "name": "法棍"
+        },
+        {
+          "id": "brioche",
+          "name": "布里欧修"
+        },
+        {
+          "id": "salt-bread",
+          "name": "盐面包"
+        }
+      ]
+    },
+    {
+      "id": "cookie",
+      "name": "饼干",
+      "children": [
+        {
+          "id": "butter-cookie",
+          "name": "曲奇"
+        },
+        {
+          "id": "cracker",
+          "name": "苏打饼干"
+        },
+        {
+          "id": "margaret",
+          "name": "玛格丽特"
+        },
+        {
+          "id": "cranberry",
+          "name": "蔓越莓饼干"
+        },
+        {
+          "id": "oat",
+          "name": "燕麦饼干"
+        }
+      ]
+    },
+    {
+      "id": "muffin",
+      "name": "西式点心",
+      "children": [
+        {
+          "id": "muffin-cake",
+          "name": "玛芬"
+        },
+        {
+          "id": "madeleine",
+          "name": "玛德琳"
+        },
+        {
+          "id": "scone",
+          "name": "司康"
+        },
+        {
+          "id": "brownie",
+          "name": "布朗尼"
+        },
+        {
+          "id": "puffs",
+          "name": "泡芙"
+        },
+        {
+          "id": "macaron",
+          "name": "马卡龙"
+        }
+      ]
+    },
+    {
+      "id": "pie",
+      "name": "派与挞",
+      "children": [
+        {
+          "id": "egg-tart",
+          "name": "蛋挞"
+        },
+        {
+          "id": "apple-pie",
+          "name": "苹果派"
+        },
+        {
+          "id": "pumpkin-pie",
+          "name": "南瓜派"
+        },
+        {
+          "id": "lemon-tart",
+          "name": "柠檬挞"
+        }
+      ]
+    },
+    {
+      "id": "chinese",
+      "name": "中式烘焙",
+      "children": [
+        {
+          "id": "mooncake",
+          "name": "月饼"
+        },
+        {
+          "id": "yolk",
+          "name": "蛋黄酥"
+        },
+        {
+          "id": "peach",
+          "name": "桃酥"
+        },
+        {
+          "id": "wife",
+          "name": "老婆饼"
+        },
+        {
+          "id": "pineapple",
+          "name": "凤梨酥"
+        }
+      ]
+    }
+  ]
+}
