@@ -18,13 +18,17 @@ test('only save individual Xiachufang recipes without tracking parameters',()=>{
 test('verified originals remain attached to the matching corpus records',async()=>{
   const {readFile} = await import('node:fs/promises')
   const {recipes} = JSON.parse(await readFile(new URL('../public/data/recipes.json',import.meta.url),'utf8'))
-  for(const [title,id] of [
-    ['原味贝果（手揉简单）','104546382'],
-    ['桃酥','102203456'],
-    ['经典中式点心桃酥','104586110'],
-    ['红豆薏米粗粮代餐燕麦饼干','104752699'],
-  ]) {
-    const recipe=recipes.find(r=>r.title===title)
-    assert.equal(recipeLinks(recipe).original,'https://www.xiachufang.com/recipe/'+id+'/')
+  const {createHash} = await import('node:crypto')
+  const checked = JSON.parse(await readFile(new URL('./verifiedSources.json',import.meta.url),'utf8'))
+  const seen = new Set()
+  for (const recipe of recipes) {
+    const url = recipeLinks(recipe).original
+    if (!recipe.id.startsWith('corpus-') || !url) continue
+    const fingerprint = createHash('sha256').update(JSON.stringify([recipe.ingredients,recipe.steps])).digest('hex')
+    assert.deepEqual(checked[recipe.id], [recipe.title, new URL(url).pathname.split('/')[2], fingerprint],
+      '配方或链接有变动，请重新核对下厨房原页 '+recipe.title)
+    assert.ok(!seen.has(url), '多份配方指向同一原页 '+url)
+    seen.add(url)
   }
+  assert.equal(seen.size,Object.keys(checked).length)
 })
