@@ -13,7 +13,7 @@
       <p class="level"><b>{{ recipe.difficulty.label }} · {{ recipe.difficulty.level }}/5</b>　{{ recipe.difficulty.reason }}</p>
       <div class="meta">
         <span class="cooked">{{ recipe.ingredients.length }} 种食材 · {{ recipe.steps.length }} 步</span>
-        <span v-if="recipe.id.startsWith('corpus-')" class="cooked">下厨房语料 · 未试做</span>
+        <RecipeSource v-if="recipe.id.startsWith('corpus-')" :recipe="recipe"/>
         <a v-else-if="recipe.source_url" :href="recipe.source_url" target="_blank" class="src">来源 ↗</a>
       </div>
 
@@ -84,6 +84,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { loadData, getRecipeById } from '../utils/api'
+import RecipeSource from '../components/RecipeSource.vue'
 import Toolbox from '../components/Toolbox.vue'
 import Energy from '../components/Energy.vue'
 import { sessions, start } from '../utils/kitchen'
